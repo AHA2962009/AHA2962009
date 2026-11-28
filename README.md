@@ -74,7 +74,9 @@ I'm **Abdul Haseeb**, a technology and creative-design enthusiast who enjoys tur
 New public repositories owned by **AHA2962009** will be listed here automatically by GitHub Actions. The list refreshes daily, and you can also run the workflow manually.
 
 <!-- PROJECTS:START -->
-_Your public repositories will appear here after the GitHub Actions workflow runs for the first time._
+| Project | Description | Language | ⭐ |
+|---|---|---|---:|
+| [Abdul-Haseeb-Portfolio](https://github.com/AHA2962009/Abdul-Haseeb-Portfolio) | A modern, responsive personal portfolio website for Abdul Haseeb, showcasing skills, projects, experience, ... | CSS | 0 |
 <!-- PROJECTS:END -->
 
 ---
