@@ -1,0 +1,127 @@
+
+name: Update profile README projects
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Update repository list in README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: AHA2962009
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          username = os.environ["GITHUB_USERNAME"]
+          token = os.environ["GITHUB_TOKEN"]
+
+          url = (
+              f"https://api.github.com/users/{username}/repos"
+              "?per_page=100&sort=updated&type=owner"
+          )
+
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {token}",
+                  "User-Agent": "profile-readme-updater",
+              },
+          )
+
+          with urllib.request.urlopen(request) as response:
+              repos = json.load(response)
+
+          featured = {"faceid-app", "aha2962009-github.io"}
+
+          repos = [
+              r for r in repos
+              if not r.get("private")
+              and not r.get("fork")
+              and r["name"].lower() != username.lower()
+              and r["name"].lower() not in featured
+          ]
+
+          repos.sort(
+              key=lambda r: r.get("updated_at", ""),
+              reverse=True
+          )
+          repos = repos[:8]
+
+          if repos:
+              rows = [
+                  "| Project | Description | Language | ⭐ |",
+                  "|---|---|---|---:|",
+              ]
+
+              for r in repos:
+                  name = r["name"].replace("|", "-")
+                  description = (
+                      r.get("description") or "No description added yet."
+                  )
+                  description = description.replace("|", "\\|").replace("\n", " ")
+
+                  if len(description) > 110:
+                      description = description[:107] + "..."
+
+                  language = r.get("language") or "—"
+
+                  rows.append(
+                      f"| [{name}]({r['html_url']}) | "
+                      f"{description} | {language} | "
+                      f"{r.get('stargazers_count', 0)} |"
+                  )
+
+              project_section = "\n".join(rows)
+          else:
+              project_section = "_No public repositories found yet._"
+
+          path = Path("README.md")
+          content = path.read_text(encoding="utf-8")
+
+          start = "<!-- PROJECTS:START -->"
+          end = "<!-- PROJECTS:END -->"
+
+          if start not in content or end not in content:
+              raise SystemExit("Project markers missing from README.md")
+
+          before, rest = content.split(start, 1)
+          _, after = rest.split(end, 1)
+
+          updated = (
+              before + start + "\n" +
+              project_section + "\n" + end + after
+          )
+
+          path.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "README already up to date."
+          else
+            git commit -m "chore: update profile projects"
+            git push
+          fi
+          
