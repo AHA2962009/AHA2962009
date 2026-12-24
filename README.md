@@ -76,6 +76,8 @@ New public repositories owned by **AHA2962009** will be listed here automaticall
 <!-- PROJECTS:START -->
 | Project | Description | Language | ⭐ |
 |---|---|---|---:|
+| [AHA-Grocery-Store-System](https://github.com/AHA2962009/AHA-Grocery-Store-System) | AHA Grocery Billing System — A responsive billing app with product management, automatic totals, and downlo... | HTML | 0 |
+| [JavaScript-Practice-Lab](https://github.com/AHA2962009/JavaScript-Practice-Lab) | An interactive JavaScript practice website featuring 10 beginner-friendly exercises covering variables, ale... | HTML | 0 |
 | [Top-drawer](https://github.com/AHA2962009/Top-drawer) | A responsive e-commerce practice website built with Bootstrap 5, HTML, CSS, and JavaScript, featuring a pro... | HTML | 0 |
 | [Abdul-Haseeb-Portfolio](https://github.com/AHA2962009/Abdul-Haseeb-Portfolio) | A modern, responsive personal portfolio website for Abdul Haseeb, showcasing skills, projects, experience, ... | CSS | 0 |
 <!-- PROJECTS:END -->
