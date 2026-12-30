@@ -76,6 +76,7 @@ New public repositories owned by **AHA2962009** will be listed here automaticall
 <!-- PROJECTS:START -->
 | Project | Description | Language | ⭐ |
 |---|---|---|---:|
+| [Stopwatch](https://github.com/AHA2962009/Stopwatch) | Chrono HUD is a responsive stopwatch web app built with HTML, CSS, and JavaScript. It features start, stop,... | CSS | 0 |
 | [Bijli-Budy](https://github.com/AHA2962009/Bijli-Budy) | No description added yet. | JavaScript | 0 |
 | [AHA-Grocery-Store-System](https://github.com/AHA2962009/AHA-Grocery-Store-System) | AHA Grocery Billing System — A responsive billing app with product management, automatic totals, and downlo... | HTML | 0 |
 | [JavaScript-Practice-Lab](https://github.com/AHA2962009/JavaScript-Practice-Lab) | An interactive JavaScript practice website featuring 10 beginner-friendly exercises covering variables, ale... | HTML | 0 |
